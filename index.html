@@ -32,8 +32,6 @@
             <p class="contact-txt">
                 Enregistrer le contact
             </p>
-
-
         </a>
 
         <a href="mailto:nelly.munier09@gmail.com" class="contact-btn" role="button">
@@ -49,10 +47,21 @@
 
     <!--<img class="portfolio" src="Capture d'écran 2026-03-22 232723.png" alt="page de garde portfolio">
 -->
-    <div class="pdf-container">
-        <button class="pdf-btn" id="prev">&#8592;</button>
-        <canvas id="pdf-canvas"></canvas>
-        <button class="pdf-btn" id="next">&#8594;</button>
+
+    <!-- <div id="portfolio-wrapper" class="is-closed">
+-->
+    <div class="pdf-container" id="small">
+        <button class="pdf-btn prev">&#8592;</button>
+        <canvas class="pdf-canvas" id="pdf-small"></canvas>
+        <button class="pdf-btn next">&#8594;</button>
+    </div>
+
+    <div id="overlay-blur"></div>
+
+    <div id="overlay">
+        <button class="pdf-btn prev">&#8592;</button>
+        <canvas class="pdf-canvas"></canvas>
+        <button class="pdf-btn next">&#8594;</button>
     </div>
 
     <div class="social-media">
@@ -67,6 +76,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="script.js"></script>
+
 
 
 </body>

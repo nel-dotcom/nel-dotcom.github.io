@@ -48,8 +48,8 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs
 
 let pdfDoc = null;
 let pageNum = 1;
-const canvas = document.getElementById('pdf-canvas');
-const ctx = canvas.getContext('2d');
+const canvas = document.getElementsByClassName('pdf-canvas');
+
 
 pdfjsLib.getDocument('PORTFOLIO 2026.pdf').promise.then(pdf => {
     pdfDoc = pdf;
@@ -58,20 +58,39 @@ pdfjsLib.getDocument('PORTFOLIO 2026.pdf').promise.then(pdf => {
 
 function renderPage(num) {
     pdfDoc.getPage(num).then(page => {
-        const viewport = page.getViewport({ scale: 1.5 });
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        page.render({ canvasContext: ctx, viewport });
+        for (let c of canvas) {
+            let viewport = page.getViewport({ scale: 2.0 });
+            c.width = viewport.width;
+            c.height = viewport.height;
+            const ctx = c.getContext('2d');
+            page.render({ canvasContext: ctx, viewport });
+        }
     });
 }
 
-document.getElementById('prev').addEventListener('click', () => {
-    if (pageNum > 1) { pageNum--; renderPage(pageNum); }
+for (let b of document.getElementsByClassName('prev')) {
+    b.addEventListener('click', () => {
+        if (pageNum > 1) { pageNum--; renderPage(pageNum); }
+    });
+}
+
+for (let b of document.getElementsByClassName('next')) {
+    b.addEventListener('click', () => {
+        if (pageNum < pdfDoc.numPages) { pageNum++; renderPage(pageNum); }
+    });
+}
+
+const overlay = document.getElementById('overlay')
+const closingbtn = document.getElementById('close-pdf');
+const pdfsmall = document.getElementById('pdf-small');
+const overlayblur = document.getElementById('overlay-blur')
+
+pdfsmall.addEventListener('click', () => {
+    overlay.style.display = 'flex';
+    overlayblur.style.display = 'flex';
 });
 
-document.getElementById('next').addEventListener('click', () => {
-    if (pageNum < pdfDoc.numPages) {
-        pageNum++; renderPage(pageNum);
-    }
-});
-
+overlayblur.addEventListener('click', () => {
+    overlay.style.display = 'none';
+    overlayblur.style.display = 'none';
+}); 
