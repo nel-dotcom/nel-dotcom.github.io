@@ -6,7 +6,7 @@
 @font-face {
     font-family: "open-sans-med";
     src:
-        url(OpenSans-Medium.ttf);
+        url(public/assets/OpenSans-Medium.ttf);
 }
 
 h1 {

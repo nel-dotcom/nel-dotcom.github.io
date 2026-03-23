@@ -1,48 +1,4 @@
-// // variables 
-
-// let nombre = 1;
-// let string = "Un message";
-
-// console.log(nombre);
-// console.log(string);
-
-// string = string.padStart(20, "U");
-
-// console.log(string);
-
-// // condition
-
-// let condition = 8;
-// if (condition == 4) {
-//     console.log("C'est vrai");
-// }
-// else {
-//     console.log("C'est faux");
-// }
-
-// // Boucles
-
-// for (let index = -3; index < 8; index+=2) {
-//     console.log(index);
-// }
-
-// let condition2 = 0;
-// while (condition2 < 8) {
-//     console.log(condition2);
-//     condition2++;
-// }
-
-// [h11, h12, h13, ...]
-// let titles = document.getElementsByTagName("h1");
-// let title = titles[0];
-// title.style.color = "green";
-
-//let sousTitre = document.getElementsByTagName("h2")[0];
-//sousTitre.addEventListener('click', () => {
-// let titles = document.getElementsByTagName("h1");
-//let title = titles[0];
-// title.style.color = "purple";
-//});
+const PORTFOLIO = "public/assets/portfolio-2026.pdf"
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -51,7 +7,7 @@ let pageNum = 1;
 const canvas = document.getElementsByClassName('pdf-canvas');
 
 
-pdfjsLib.getDocument('PORTFOLIO 2026.pdf').promise.then(pdf => {
+pdfjsLib.getDocument(PORTFOLIO).promise.then(pdf => {
     pdfDoc = pdf;
     renderPage(pageNum);
 });
