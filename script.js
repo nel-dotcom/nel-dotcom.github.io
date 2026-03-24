@@ -24,17 +24,45 @@ function renderPage(num) {
     });
 }
 
+function prevPage() {
+    if (pageNum > 1) { pageNum--; renderPage(pageNum); }
+}
+
+function nextPage() {
+    if (pageNum < pdfDoc.numPages) { pageNum++; renderPage(pageNum); }
+}
+
 for (let b of document.getElementsByClassName('prev')) {
-    b.addEventListener('click', () => {
-        if (pageNum > 1) { pageNum--; renderPage(pageNum); }
-    });
+    b.addEventListener('click', prevPage);
 }
 
 for (let b of document.getElementsByClassName('next')) {
-    b.addEventListener('click', () => {
-        if (pageNum < pdfDoc.numPages) { pageNum++; renderPage(pageNum); }
-    });
+    b.addEventListener('click', nextPage);
 }
+
+const container = document.getElementById('small');
+let touchStartX = 0;
+let touchEndX = 0;
+const swipeThreshold = 50;
+
+container.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+container.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) < swipeThreshold) return;
+    if (diff > 0) nextPage(); else prevPage();
+}, { passive: true });
+
+// container.addEventListener('mousedown', (e) => {touchStartX = e.screenX;});
+// container.addEventListener('mouseup', (e) => {
+//     touchEndX = e.screenX;
+//     const diff = touchStartX - touchEndX;
+//     if (Math.abs(diff) < swipeThreshold) return;
+//     if (diff > 0) nextPage(); else prevPage();
+// });
 
 const overlay = document.getElementById('overlay')
 const closingbtn = document.getElementById('close-pdf');
@@ -42,11 +70,13 @@ const pdfsmall = document.getElementById('pdf-small');
 const overlayblur = document.getElementById('overlay-blur')
 
 pdfsmall.addEventListener('click', () => {
-    overlay.style.display = 'flex';
-    overlayblur.style.display = 'flex';
+    if (window.innerWidth > 1024) {
+        overlay.style.display = 'flex';
+        overlayblur.style.display = 'flex';
+    }
 });
 
 overlayblur.addEventListener('click', () => {
     overlay.style.display = 'none';
     overlayblur.style.display = 'none';
-}); 
+});
